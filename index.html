@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hogwarts School of Witchcraft and Wizardry - Admissions</title>
+    <style>
+        /* --- Google Font Import --- */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=MedievalSharp&display=swap');
+
+        /* --- CSS Variables (Magical Palette) --- */
+        :root {
+            --parchment: #fdf5e6;
+            --ink-black: #2a2a2a;
+            --seal-red: #8B0000;
+            --gold-foil: #daa520;
+            --gryffindor-red: #740001;
+            --gryffindor-gold: #eeba30;
+            --slytherin-green: #1a472a;
+            --slytherin-silver: #aaaaaa;
+            --hufflepuff-yellow: #ffdb00;
+            --hufflepuff-black: #000000;
+            --ravenclaw-blue: #0e1a40;
+            --ravenclaw-bronze: #946b2d;
+        }
+
+        /* --- Base Styles & Parchment Background --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'MedievalSharp', cursive;
+            color: var(--ink-black);
+            background-color: #0c0a13; /* Dark fallback color */
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://s1.r29static.com/bin/entry/94e/0,0,2000,1050/x,80/1844089/image.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            line-height: 1.8;
+            overflow-x: hidden;
+            font-size: 18px;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Cinzel Decorative', cursive;
+            font-weight: 700;
+            text-align: center;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+
+        /* Main content container with a magical border effect */
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 40px;
+            background: rgba(253, 245, 230, 0.9);
+            border: 20px solid transparent;
+            border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='75' height='75'%3E%3Cpath d='M25 0 L50 0 L50 25 L75 25 L75 50 L50 50 L50 75 L25 75 L25 50 L0 50 L0 25 L25 25 Z' fill='%23daa520'/%3E%3C/svg%3E") 25 round;
+            box-shadow: 0 0 40px rgba(0,0,0,0.5);
+            position: relative;
+            z-index: 10;
+        }
+
+        .section {
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid rgba(42, 42, 42, 0.2);
+        }
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        /* --- Magic Wand Cursor --- */
+        #magic-wand-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, var(--gold-foil) 40%, rgba(218,165,32,0) 70%);
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+            z-index: 9999;
+            box-shadow: 0 0 15px var(--gold-foil), 0 0 25px var(--gold-foil);
+        }
+        
+        #magic-wand-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background-color: var(--gold-foil);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 9998;
+            opacity: 0;
+            animation: trail-fade 0.5s linear forwards;
+        }
+
+        @keyframes trail-fade {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0); }
+        }
+
+        /* --- Floating Candles --- */
+        .candle-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .candle {
+            position: absolute;
+            bottom: -200px;
+            width: 8px;
+            height: 40px;
+            background: #fff;
+            border-radius: 4px 4px 0 0;
+            box-shadow: 0 0 5px #fff, 0 -10px 20px #ffdd6e;
+            animation: floatUp linear infinite;
+        }
+
+        .candle::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 12px;
+            background: radial-gradient(circle, #ffee9c, #ffc800);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: flicker 1.5s infinite ease-in-out;
+        }
+
+        @keyframes floatUp {
+            to {
+                transform: translateY(-120vh);
+            }
+        }
+
+        @keyframes flicker {
+            0%, 100% { transform: scaleY(1) scaleX(1) translateX(-50%); opacity: 1; }
+            50% { transform: scaleY(0.8) scaleX(1.2) translateX(-50%); opacity: 0.8; }
+        }
+
+        /* --- Owl Post Animation --- */
+        #owl-post {
+            position: fixed;
+            top: 20%;
+            left: -100px;
+            font-size: 80px;
+            z-index: 9000;
+            filter: drop-shadow(5px 5px 10px #000);
+            animation: fly-across 5s 1s ease-in-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fly-across {
+            0% { transform: translateX(0) translateY(0) rotate(-10deg); opacity: 1; }
+            45% { transform: translateX(calc(50vw - 50px)) translateY(50px) rotate(5deg); }
+            50% { transform: translateX(50vw) translateY(40px) rotate(0deg); }
+            100% { transform: translateX(110vw) translateY(-100px) rotate(20deg); opacity: 1; }
+        }
+
+        /* --- Acceptance Letter --- */
+        #acceptance-letter {
+            position: fixed;
+            top: calc(20% + 120px);
+            left: 50%;
+            width: 300px;
+            height: 200px;
+            transform: translate(-50%, -50%) rotate(10deg);
+            cursor: pointer;
+            z-index: 8000;
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+
+        #acceptance-letter.delivered {
+            animation: drop-and-settle 1.5s 3.5s forwards;
+        }
+        
+        @keyframes drop-and-settle {
+            0% { opacity: 1; top: calc(20% + 60px); transform: translate(-50%, -50%) rotate(10deg); }
+            40% { top: 50%; transform: translate(-50%, -50%) rotate(-5deg); }
+            100% { opacity: 1; top: 50%; transform: translate(-50%, -50%) rotate(0deg); }
+        }
+
+        .envelope {
+            perspective: 1000px;
+        }
+
+        .envelope-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: var(--parchment);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            border: 1px solid #d3cbbd;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--parchment);
+            transform-origin: top;
+            transition: transform 1s ease-in-out;
+            transform: rotateX(0deg);
+            border: 1px solid #d3cbbd;
+            clip-path: polygon(0 0, 100% 0, 50% 50%);
+        }
+
+        #hogwarts-seal {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background-color: var(--seal-red);
+            border-radius: 50%;
+            z-index: 20;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.4), inset 0 0 5px rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel Decorative', cursive;
+            color: var(--gold-foil);
+            font-size: 24px;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            transition: all 0.5s ease;
+        }
+
+        .letter-content {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: calc(100% - 20px);
+            height: calc(100% - 20px);
+            background-color: #fff;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.5s 0.8s ease;
+            transform: translateY(100%);
+            font-size: 14px;
+            overflow: auto;
+        }
+
+        /* Open Letter State */
+        #acceptance-letter.open {
+            width: 90vw;
+            max-width: 600px;
+            height: 80vh;
+            max-height: 800px;
+            cursor: default;
+        }
+
+        #acceptance-letter.open .envelope-flap {
+            transform: rotateX(-180deg);
+        }
+
+        #acceptance-letter.open #hogwarts-seal {
+            opacity: 0;
+        }
+
+        #acceptance-letter.open .letter-content {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #acceptance-letter.open .letter-content h3 {
+            font-size: 18px;
+        }
+
+        #acceptance-letter.open .letter-content p, #acceptance-letter.open .letter-content ul {
+            font-size: 15px;
+        }
+
+        /* Dimmed background when letter is open */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 7000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease;
+        }
+        .overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        #close-letter {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 20px;
+            background: var(--seal-red);
+            color: var(--parchment);
+            border: none;
+            cursor: pointer;
+            font-family: 'MedievalSharp', cursive;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+
+        /* --- Main Content Post-Letter --- */
+        #main-content {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease, transform 1s ease;
+            transition-delay: 1s;
+        }
+        #main-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Sorting Ceremony --- */
+        #sorting-quiz {
+            text-align: center;
+        }
+        
+        #sorting-hat-img {
+            display: block;
+            margin: 20px auto;
+            width: 120px;
+            filter: drop-shadow(3px 3px 5px rgba(0,0,0,0.2));
+        }
+
+        .question {
+            margin-bottom: 20px;
+            font-size: 1.2em;
+        }
+
+        .answers button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            font-family: 'MedievalSharp', cursive;
+            font-size: 1.1em;
+            background: rgba(42, 42, 42, 0.1);
+            border: 2px solid var(--ink-black);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .answers button:hover {
+            background: var(--ink-black);
+            color: var(--parchment);
+            box-shadow: 0 0 15px var(--gold-foil);
+        }
+
+        #sorting-result {
+            display: none;
+            padding: 40px;
+            margin-top: 30px;
+            border: 5px solid;
+            text-align: center;
+            animation: fadeInResult 1.5s ease-in-out;
+        }
+
+        @keyframes fadeInResult {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        #house-name {
+            font-size: 3em;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        #house-crest {
+            width: 100px;
+            height: 120px;
+            margin: 20px auto;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        /* House Specific Styles */
+        .gryffindor { background-color: var(--gryffindor-red); color: var(--gryffindor-gold); border-color: var(--gryffindor-gold); }
+        .gryffindor #house-crest { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120'%3E%3Cpath fill='%23eeba30' d='M50 0 L100 25 L100 95 L50 120 L0 95 L0 25 Z'/%3E%3Ctext x='50' y='75' font-size='60' fill='%23740001' text-anchor='middle' font-family='serif' font-weight='bold'%3EG%3C/text%3E%3C/svg%3E"); }
+        .slytherin { background-color: var(--slytherin-green); color: var(--slytherin-silver); border-color: var(--slytherin-silver); }
+        .slytherin #house-crest { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120'%3E%3Cpath fill='%23aaaaaa' d='M50 0 L100 25 L100 95 L50 120 L0 95 L0 25 Z'/%3E%3Ctext x='50' y='75' font-size='60' fill='%231a472a' text-anchor='middle' font-family='serif' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E"); }
+        .hufflepuff { background-color: var(--hufflepuff-yellow); color: var(--hufflepuff-black); border-color: var(--hufflepuff-black); }
+        .hufflepuff #house-crest { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120'%3E%3Cpath fill='%23000000' d='M50 0 L100 25 L100 95 L50 120 L0 95 L0 25 Z'/%3E%3Ctext x='50' y='75' font-size='60' fill='%23ffdb00' text-anchor='middle' font-family='serif' font-weight='bold'%3EH%3C/text%3E%3C/svg%3E"); }
+        .ravenclaw { background-color: var(--ravenclaw-blue); color: var(--ravenclaw-bronze); border-color: var(--ravenclaw-bronze); }
+        .ravenclaw #house-crest { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120'%3E%3Cpath fill='%23946b2d' d='M50 0 L100 25 L100 95 L50 120 L0 95 L0 25 Z'/%3E%3Ctext x='50' y='75' font-size='60' fill='%230e1a40' text-anchor='middle' font-family='serif' font-weight='bold'%3ER%3C/text%3E%3C/svg%3E"); }
+
+        /* Term Supplies List */
+        .supplies-list { list-style-type: none; padding-left: 20px; }
+        .supplies-list li { position: relative; padding-left: 25px; margin-bottom: 10px; }
+        .supplies-list li::before { content: '✧'; position: absolute; left: 0; top: 0; color: var(--gold-foil); font-size: 1.2em; }
+
+        /* Footer */
+        footer { text-align: center; margin-top: 50px; color: rgba(42, 42, 42, 0.7); }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body { font-size: 16px; }
+            .container { margin: 10px; padding: 20px; border-width: 10px; }
+            #owl-post { font-size: 50px; }
+            #acceptance-letter.open { width: 95vw; height: 90vh; }
+            #acceptance-letter.open .letter-content p, 
+            #acceptance-letter.open .letter-content ul,
+            #acceptance-letter.open .letter-content h3 {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="background-music" src="https://files.catbox.moe/0ax36n.mp3" loop></audio>
+    
+    <div id="magic-wand-cursor"></div>
+    <div class="candle-container"></div>
+    <div id="owl-post">🦉</div>
+    <div class="overlay"></div>
+    <div id="acceptance-letter" class="envelope">
+        <div class="envelope-back"></div>
+        <div class="letter-content">
+            <h3 style="text-align:center;">HOGWARTS SCHOOL of WITCHCRAFT and WIZARDRY</h3>
+            <hr style="margin: 10px 0;">
+            <p><strong>Headmaster:</strong> Albus Dumbledore<br>
+            <em style="font-size:0.8em;">(Order of Merlin, First Class, Grand Sorc., Chf. Warlock, Supreme Mugwump, International Confed. of Wizards)</em></p>
+            <br>
+            <p>Dear new student,</p>
+            <p>We are pleased to inform you that you have been accepted at Hogwarts School of Witchcraft and Wizardry. Please find enclosed a list of all necessary books and equipment.</p>
+            <p>Term begins on 1 September. We await your owl by no later than 31 July.</p>
+            <br>
+            <p>Yours sincerely,</p>
+            <p><strong>C V Kewin Wilkins</strong><br>
+            <em>The News Bearer</em></p>
+            <button id="close-letter">Open More</button>
+        </div>
+        <div class="envelope-flap"></div>
+        <div id="hogwarts-seal">H</div>
+    </div>
+    <div id="main-content">
+        <div class="container">
+            <header class="section">
+                <h1>Hogwarts Admissions</h1>
+                <p style="text-align:center;">"Draco Dormiens Nunquam Titillandus"</p>
+            </header>
+            <section class="section" id="welcome">
+                <h2>A Welcome to New Students</h2>
+                <p>Congratulations on your acceptance! You are about to embark on an extraordinary journey into the world of magic. Here at Hogwarts, you will discover your latent abilities, forge lifelong friendships, and become part of a history that stretches back over a thousand years. Prepare yourself for a world of wonder, challenge, and discovery.</p>
+            </section>
+            <section class="section" id="sorting-section">
+                <h2>The Sorting Ceremony</h2>
+                <img id="sorting-hat-img" src="https://www.pinclipart.com/picdir/big/529-5291116_harry-potter-sorting-hat-clipart-png-download-cartoon.png" alt="The Sorting Hat">
+
+                <p>Your first task upon arrival is the most crucial: The Sorting Ceremony. The ancient Sorting Hat will delve into your mind and place you in one of the four noble houses of Hogwarts. Answer the following questions with your heart, and let the Hat decide your fate.</p>
+                <div id="sorting-quiz"></div>
+                <div id="sorting-result">
+                    <p>The Sorting Hat has decided! You belong in...</p>
+                    <h2 id="house-name"></h2>
+                    <div id="house-crest"></div>
+                    <p id="house-description"></p>
+                </div>
+            </section>
+            <section class="section">
+                <h2>First-Year Term Supplies</h2>
+                <p>All first-year students will require the following items, which can be acquired from Diagon Alley:</p>
+                <ul class="supplies-list">
+                    <li>Three sets of plain black work robes</li>
+                    <li>One plain pointed black hat for day wear</li>
+                    <li>One pair of protective gloves</li>
+                    <li>One winter cloak </li>
+                    <li>A standard size 2 pewter cauldron</li>
+                    <li>A set of glass or crystal phials</li>
+                    <li>One telescope and one set of brass scales</li>
+                    <li>One wand</li>
+                </ul>
+                <p>Students may also bring an owl, a cat, or a toad.</p>
+            </section>
+            <footer>
+                <p>This magical correspondence is protected by the Ministry of Magic's Misuse of Muggle Artefacts Office.</p>
+                <p>© Hogwarts School of Witchcraft and Wizardry. All rights reserved.</p>
+                <p>(just kidding its created by me, C V Kewin Wilkins and no rights reserved<br>[WB don't sue me 🙃])</p>
+            </footer>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const backgroundMusic = document.getElementById('background-music');
+            let musicStarted = false;
+
+            const wandCursor = document.getElementById('magic-wand-cursor');
+            window.addEventListener('mousemove', e => {
+                wandCursor.style.left = e.clientX + 'px';
+                wandCursor.style.top = e.clientY + 'px';
+
+                let trail = document.createElement('div');
+                trail.id = 'magic-wand-trail';
+                document.body.appendChild(trail);
+
+                trail.style.left = e.clientX + 'px';
+                trail.style.top = e.clientY + 'px';
+
+                setTimeout(() => {
+                    document.body.removeChild(trail);
+                }, 500);
+            });
+
+            const candleContainer = document.querySelector('.candle-container');
+            const numCandles = 30;
+            for (let i = 0; i < numCandles; i++) {
+                const candle = document.createElement('div');
+                candle.classList.add('candle');
+                candle.style.left = `${Math.random() * 100}%`;
+                const duration = Math.random() * 20 + 15; 
+                const delay = Math.random() * 15;
+                candle.style.animation = `floatUp ${duration}s ${delay}s linear infinite`;
+                candle.style.setProperty('--flicker-delay', `${Math.random() * 1.5}s`);
+                candleContainer.appendChild(candle);
+            }
+            
+            const styleSheet = document.styleSheets[0];
+            const flickerRule = Array.from(styleSheet.cssRules).find(rule => rule.selectorText === '.candle::before');
+            if (flickerRule) {
+                 flickerRule.style.animationDelay = 'var(--flicker-delay)';
+            }
+
+            const letter = document.getElementById('acceptance-letter');
+            const mainContent = document.getElementById('main-content');
+            const overlay = document.querySelector('.overlay');
+            const closeButton = document.getElementById('close-letter');
+
+            setTimeout(() => {
+                letter.classList.add('delivered');
+            }, 1000);
+
+            letter.addEventListener('click', (e) => {
+                if (!letter.classList.contains('open') && e.target.id !== 'close-letter') {
+                    letter.classList.add('open');
+                    overlay.classList.add('active');
+
+                    if (!musicStarted) {
+                        backgroundMusic.volume = 0.3;
+                        backgroundMusic.play();
+                        musicStarted = true;
+                    }
+                }
+            });
+
+            function closeAndRevealContent() {
+                letter.style.transition = 'opacity 0.5s ease';
+                letter.style.opacity = '0';
+                overlay.classList.remove('active');
+                setTimeout(() => {
+                    letter.style.display = 'none';
+                    mainContent.classList.add('visible');
+                }, 500);
+            }
+
+            closeButton.addEventListener('click', closeAndRevealContent);
+            overlay.addEventListener('click', closeAndRevealContent);
+
+            const quizContainer = document.getElementById('sorting-quiz');
+            const resultContainer = document.getElementById('sorting-result');
+            let currentQuestionIndex = 0;
+            const scores = { gryffindor: 0, hufflepuff: 0, ravenclaw: 0, slytherin: 0 };
+
+            const questions = [
+                { question: "Dawn or Dusk?", answers: [ { text: "Dawn", houses: ["gryffindor", "ravenclaw"] }, { text: "Dusk", houses: ["hufflepuff", "slytherin"] } ] },
+                { question: "Which path tempts you most?", answers: [ { text: "The winding path through a dark forest.", houses: ["slytherin"] }, { text: "The sunlit path through a meadow.", houses: ["hufflepuff"] }, { text: "The cobblestone path lined with ancient buildings.", houses: ["ravenclaw"] }, { text: "The rugged mountain path to the summit.", houses: ["gryffindor"] } ] },
+                { question: "What do you value most in a friend?", answers: [ { text: "Courage", houses: ["gryffindor"] }, { text: "Ambition", houses: ["slytherin"] }, { text: "Loyalty", houses: ["hufflepuff"] }, { text: "Wisdom", houses: ["ravenclaw"] } ] },
+                { question: "Faced with a challenge, your first instinct is to...", answers: [ { text: "Act on it, bravely.", houses: ["gryffindor"] }, { text: "Analyze it from every angle.", houses: ["ravenclaw"] }, { text: "Find a way to use it to your advantage.", houses: ["slytherin"] }, { text: "Work with others to overcome it.", houses: ["hufflepuff"] } ] }
+            ];
+
+            function showQuestion() {
+                const q = questions[currentQuestionIndex];
+                quizContainer.innerHTML = `<div class="question">${q.question}</div><div class="answers">${q.answers.map(answer => `<button data-houses='${JSON.stringify(answer.houses)}'>${answer.text}</button>`).join('')}</div>`;
+                quizContainer.querySelectorAll('.answers button').forEach(button => {
+                    button.addEventListener('click', () => {
+                        const houses = JSON.parse(button.dataset.houses);
+                        houses.forEach(house => scores[house]++);
+                        currentQuestionIndex++;
+                        if (currentQuestionIndex < questions.length) {
+                            showQuestion();
+                        } else {
+                            showResult();
+                        }
+                    });
+                });
+            }
+
+            function showResult() {
+                quizContainer.style.display = 'none';
+                let sortedHouse = '';
+                let maxScore = -1;
+                for (const house in scores) { if (scores[house] > maxScore) { maxScore = scores[house]; sortedHouse = house; } }
+                
+                const tiedHouses = Object.keys(scores).filter(house => scores[house] === maxScore);
+                if (tiedHouses.length > 1) { sortedHouse = tiedHouses[Math.floor(Math.random() * tiedHouses.length)]; }
+
+                const houseInfo = {
+                    gryffindor: { name: "Gryffindor", description: "Where dwell the brave at heart, their daring, nerve, and chivalry set Gryffindors apart." },
+                    slytherin: { name: "Slytherin", description: "You'll make your real friends, those cunning folk use any means to achieve their ends." },
+                    hufflepuff: { name: "Hufflepuff", description: "Where they are just and loyal, those patient Hufflepuffs are true and unafraid of toil." },
+                    ravenclaw: { name: "Ravenclaw", description: "If you've a ready mind, where those of wit and learning, will always find their kind." }
+                };
+
+                resultContainer.className = sortedHouse;
+                document.getElementById('house-name').textContent = houseInfo[sortedHouse].name;
+                document.getElementById('house-description').textContent = houseInfo[sortedHouse].description;
+                resultContainer.style.display = 'block';
+            }
+
+            showQuestion();
+        });
+    </script>
+</body>
+</html>
